@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import notFoundError from "./middlewares/notFoundError.js";
 const app = express();
 
 //* cors config
@@ -12,6 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 //! routes
 
 //!404 not found error
+app.use(notFoundError);
 
 //! global error handler
 
