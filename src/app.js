@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 //*404 not found error
 app.use(notFoundError);
 
-//! global error handler
+//* global error handler
 app.use(errorHandler);
 
 export default app;
