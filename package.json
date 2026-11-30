@@ -5,7 +5,8 @@
   "main": "src/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "migrate": "node-pg-migrate --envPath .env -d DB_URI"
   },
   "repository": {
     "type": "git",
@@ -30,5 +31,8 @@
     "multer": "^2.5.0",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "node-pg-migrate": "^9.0.0"
   }
 }
