@@ -1,6 +1,10 @@
 import * as userRepository from "../repositories/user.repository.js";
 import argon2 from "argon2";
 import appError from "../utils/appError.js";
+import {
+  accessTokenGenerator,
+  refreshTokenGenerator,
+} from "../utils/tokenGenerator.js";
 
 export const create = async ({ name, username, email, password }) => {
   const existsUser = await userRepository.findUser(email, username);
@@ -17,5 +21,10 @@ export const create = async ({ name, username, email, password }) => {
     password: hashedPassword,
   });
 
-  return user;
+  const accessToken = accessTokenGenerator(user.id);
+
+  return {
+    accessToken,
+    user,
+  };
 };
